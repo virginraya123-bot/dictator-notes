@@ -1,0 +1,160 @@
+/* ============================================================================
+   Dictator Notes — Reminders Page Styles
+   ============================================================================ */
+
+.reminder-stats-bar {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+
+.reminder-section {
+  margin-bottom: var(--space-6);
+}
+
+.reminder-section-head {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: var(--space-3);
+}
+
+.reminder-section-head h3 {
+  font-size: 1.05rem;
+}
+
+.reminder-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: var(--space-4);
+}
+
+.reminder-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-light);
+  border-left: 4px solid var(--primary);
+  border-radius: var(--radius-lg);
+  padding: 1.1rem 1.2rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  transition: transform var(--transition), box-shadow var(--transition), opacity var(--transition);
+}
+
+.reminder-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.reminder-card.priority-high   { border-left-color: var(--danger); }
+.reminder-card.priority-medium { border-left-color: var(--warning); }
+.reminder-card.priority-low    { border-left-color: var(--info); }
+
+.reminder-card.is-completed {
+  opacity: 0.72;
+  border-left-color: var(--success);
+}
+
+.reminder-card.is-completed .reminder-title {
+  text-decoration: line-through;
+  color: var(--text-secondary);
+}
+
+.reminder-checkbox {
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  accent-color: var(--primary);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.reminder-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.reminder-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+}
+
+.reminder-title {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--text-main);
+  word-break: break-word;
+}
+
+.reminder-desc {
+  font-size: 0.87rem;
+  color: var(--text-secondary);
+  margin-bottom: 0.65rem;
+  line-height: 1.45;
+  word-break: break-word;
+}
+
+.reminder-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  font-size: 0.79rem;
+  color: var(--text-secondary);
+}
+
+.reminder-meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.reminder-meta-item svg {
+  width: 14px;
+  height: 14px;
+}
+
+.reminder-note-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.16rem 0.55rem;
+  border-radius: var(--radius-full);
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-weight: 600;
+  font-size: 0.76rem;
+}
+
+.reminder-note-link:hover {
+  background: var(--primary-light);
+}
+
+.reminder-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-top: 0.75rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--border-light);
+}
+
+.notif-banner {
+  background: var(--info-bg);
+  color: var(--info-dark);
+  border: 1px solid #BFDBFE;
+  border-radius: var(--radius-md);
+  padding: 0.8rem 1rem;
+  margin-bottom: var(--space-5);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  font-size: 0.88rem;
+}

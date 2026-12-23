@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dictator Notes — Notes, Attendance &amp; Reminders in One Place</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+  <link rel="stylesheet" href="css/dark-mode.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <header class="landing-nav">
+    <div class="landing-nav-inner">
+      <a href="index.html" class="landing-brand">
+        <img src="assets/icons/logo.svg" alt="Dictator Notes logo" />
+        <span>Dictator Notes</span>
+      </a>
+      <nav class="landing-nav-actions" aria-label="Primary">
+        <button type="button" class="btn-icon" id="landing-theme-btn" aria-label="Toggle dark mode" title="Toggle theme"></button>
+        <a href="login.html" class="btn btn-outline">Login</a>
+        <a href="register.html" class="btn btn-primary">Get Started</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="landing-hero">
+      <div>
+        <div class="landing-pill">✨ Built for students, teachers &amp; teams</div>
+        <h1>Organize your <span>notes, attendance</span> &amp; reminders effortlessly.</h1>
+        <p class="landing-hero-copy">
+          Dictator Notes brings digital notes with private picture uploads, smart attendance tracking with CSV reports, and deadline reminders into one clean, responsive dashboard powered by Supabase.
+        </p>
+        <div class="landing-cta-group">
+          <a href="register.html" class="btn btn-primary btn-lg">Create Free Account</a>
+          <a href="login.html" class="btn btn-outline btn-lg">Sign In</a>
+        </div>
+      </div>
+
+      <div class="landing-preview" aria-label="Dictator Notes Dashboard Preview">
+        <div class="preview-topbar">
+          <span class="preview-dot" style="background:#EF4444;"></span>
+          <span class="preview-dot" style="background:#F59E0B;"></span>
+          <span class="preview-dot" style="background:#22C55E;"></span>
+          <span style="margin-left:auto;font-size:0.75rem;color:var(--text-secondary);font-weight:600;">Dictator Notes Dashboard</span>
+        </div>
+
+        <div class="preview-stats">
+          <div class="preview-stat">
+            <strong>24</strong>
+            <span>Total Notes</span>
+          </div>
+          <div class="preview-stat">
+            <strong style="color:var(--success-dark);">92%</strong>
+            <span>Attendance</span>
+          </div>
+          <div class="preview-stat">
+            <strong style="color:var(--warning-dark);">4</strong>
+            <span>Due Soon</span>
+          </div>
+        </div>
+
+        <div class="preview-grid">
+          <div class="preview-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.4rem;">
+              <strong style="font-size:0.88rem;">DBMS Revision</strong>
+              <span class="badge badge-primary" style="font-size:0.68rem;">Study</span>
+            </div>
+            <p style="font-size:0.78rem;color:var(--text-secondary);line-height:1.45;">
+              1NF, 2NF, 3NF normalization summary, ACID properties, and attached whiteboard photos.
+            </p>
+            <div style="margin-top:0.75rem;font-size:0.72rem;color:var(--text-muted);">Updated 2h ago · Pinned</div>
+          </div>
+
+          <div class="preview-card">
+            <strong style="font-size:0.86rem;display:block;margin-bottom:0.5rem;">Attendance Overview</strong>
+            <div style="font-size:0.75rem;color:var(--text-secondary);display:flex;justify-content:space-between;">
+              <span>Present</span><span>18</span>
+            </div>
+            <div class="preview-bar-track"><div class="preview-bar-fill" style="width:78%;background:var(--success);"></div></div>
+            <div style="font-size:0.75rem;color:var(--text-secondary);display:flex;justify-content:space-between;margin-top:0.5rem;">
+              <span>Late</span><span>3</span>
+            </div>
+            <div class="preview-bar-track"><div class="preview-bar-fill" style="width:14%;background:var(--warning);"></div></div>
+            <div style="font-size:0.75rem;color:var(--text-secondary);display:flex;justify-content:space-between;margin-top:0.5rem;">
+              <span>Absent</span><span>2</span>
+            </div>
+            <div class="preview-bar-track"><div class="preview-bar-fill" style="width:8%;background:var(--danger);"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="landing-features">
+      <div class="landing-section-head">
+        <h2>Everything you need in one workspace</h2>
+        <p>Simple, fast, and securely isolated for every user account.</p>
+      </div>
+
+      <div class="features-grid">
+        <article class="feature-card">
+          <div class="feature-icon" style="background:var(--primary-light);color:var(--primary);">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="14" y2="17"/></svg>
+          </div>
+          <h3>Rich Notes &amp; Photos</h3>
+          <p>Write formatted Markdown notes with safe live preview, categories, tags, pinning, favorites, and multiple private picture uploads.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon" style="background:var(--success-bg);color:var(--success-dark);">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><polyline points="16 11 18 13 22 9"/></svg>
+          </div>
+          <h3>Attendance Tracking</h3>
+          <p>Manage classes and participants, mark Present, Absent, Late, or Excused, review history, view percentages, and export safe CSV reports.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon" style="background:var(--warning-bg);color:var(--warning-dark);">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+          </div>
+          <h3>Smart Reminders</h3>
+          <p>Organize tasks into Overdue, Due Today, Upcoming, and Completed with priority badges, linked notes, and in-app notifications.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="landing-footer">
+    &copy; 2026 Dictator Notes &middot; Built with HTML5, CSS3, Vanilla JavaScript &amp; Supabase
+  </footer>
+
+  <script type="module">
+    import { supabase, isSupabaseConfigured } from './js/supabase-config.js';
+    import { applyTheme, getSavedTheme, initTheme } from './js/utils.js';
+    import { icon } from './js/icons.js';
+
+    initTheme();
+    const themeBtn = document.getElementById('landing-theme-btn');
+    const syncIcon = () => {
+      const dark = getSavedTheme() === 'dark';
+      themeBtn.innerHTML = icon(dark ? 'sun' : 'moon', 20);
+      themeBtn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+    };
+    syncIcon();
+    themeBtn.addEventListener('click', () => {
+      applyTheme(getSavedTheme() === 'dark' ? 'light' : 'dark');
+      syncIcon();
+    });
+
+    // If user already has an active session, offer quick jump or auto-redirect
+    if (isSupabaseConfigured() && supabase) {
+      supabase.auth.getSession().then(({ data }) => {
+        if (data?.session?.user) {
+          window.location.replace('dashboard.html');
+        }
+      });
+    }
+  </script>
+</body>
+</html>
