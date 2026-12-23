@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Settings — Dictator Notes</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dark-mode.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body data-page="settings">
+  <div id="auth-checking-overlay" class="auth-checking-overlay" aria-live="polite">
+    <span class="spinner"></span>
+    <span style="color:var(--text-secondary);font-size:0.92rem;">Checking your session...</span>
+  </div>
+
+  <div class="app-shell is-loading">
+    <div id="sidebar-root"></div>
+
+    <div class="main-area">
+      <div id="header-root"></div>
+
+      <main class="page-content" id="page-content">
+        <div class="page-header-row">
+          <div>
+            <h2>Settings</h2>
+            <p>Manage your profile, appearance, notifications, and account preferences.</p>
+          </div>
+        </div>
+
+        <div class="settings-grid">
+          <!-- Profile Settings -->
+          <section class="card" id="profile">
+            <h3 class="card-title" style="margin-bottom:var(--space-4);">Profile Settings</h3>
+
+            <div class="avatar-upload-row">
+              <div class="avatar avatar-lg" id="settings-avatar-preview">NS</div>
+              <div>
+                <button type="button" class="btn btn-outline btn-sm" id="upload-avatar-btn">Change Picture</button>
+                <input type="file" id="settings-avatar-input" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" class="hidden" />
+                <p class="form-hint" style="margin-top:0.35rem;">Private JPG, PNG, or WebP (max 2 MB).</p>
+              </div>
+            </div>
+
+            <form id="profile-settings-form">
+              <div class="form-group">
+                <label class="form-label" for="settings-full-name">Full name</label>
+                <input type="text" id="settings-full-name" class="form-control" maxlength="120" required />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="settings-email">Email address</label>
+                <input type="email" id="settings-email" class="form-control" disabled />
+                <span class="form-hint">Email address is managed by Supabase Auth.</span>
+              </div>
+
+              <button type="submit" class="btn btn-primary" id="save-profile-btn">Save Profile</button>
+            </form>
+          </section>
+
+          <!-- Appearance -->
+          <section class="card" id="appearance">
+            <h3 class="card-title" style="margin-bottom:var(--space-4);">Appearance</h3>
+
+            <div class="pref-row">
+              <div class="pref-row-info">
+                <h4>Dark Mode</h4>
+                <p id="theme-current-label">Light mode active</p>
+              </div>
+              <label class="switch" aria-label="Toggle dark mode">
+                <input type="checkbox" id="dark-mode-toggle" />
+                <span class="switch-slider"></span>
+              </label>
+            </div>
+
+            <p class="form-hint" style="margin-top:var(--space-4);">
+              Theme preference is saved locally for instant page load and synced to your Supabase account preferences.
+            </p>
+          </section>
+
+          <!-- Notification Preferences -->
+          <section class="card" id="notifications">
+            <h3 class="card-title" style="margin-bottom:var(--space-4);">Notification Preferences</h3>
+
+            <div class="pref-row">
+              <div class="pref-row-info">
+                <h4>In-App Reminder Alerts</h4>
+                <p>Show toast alerts and bell badges while Dictator Notes is open.</p>
+              </div>
+              <label class="switch" aria-label="Enable in-app notifications">
+                <input type="checkbox" id="in-app-notif-toggle" checked />
+                <span class="switch-slider"></span>
+              </label>
+            </div>
+
+            <div class="pref-row">
+              <div class="pref-row-info">
+                <h4>Browser Notifications</h4>
+                <p>Permission status: <span class="badge badge-neutral" id="browser-perm-badge">Checking...</span></p>
+              </div>
+              <label class="switch" aria-label="Enable browser notifications">
+                <input type="checkbox" id="browser-notif-toggle" />
+                <span class="switch-slider"></span>
+              </label>
+            </div>
+
+            <div style="margin-top:0.85rem;">
+              <button type="button" class="btn btn-secondary btn-sm hidden" id="request-browser-perm-btn">Enable Browser Notifications</button>
+              <p class="form-hint" style="margin-top:0.5rem;">
+                Note: Browser timers may be delayed in background tabs. Reliable alerts while the site is closed require a separate push notification backend.
+              </p>
+            </div>
+          </section>
+
+          <!-- Account & Sample Data -->
+          <section class="card" id="account">
+            <h3 class="card-title" style="margin-bottom:var(--space-4);">Account</h3>
+
+            <div class="pref-row">
+              <div class="pref-row-info">
+                <h4>Load Sample Data</h4>
+                <p>Add example notes, a class group, participants, and reminders.</p>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" id="settings-sample-data-btn">Load Sample</button>
+            </div>
+
+            <div class="pref-row">
+              <div class="pref-row-info">
+                <h4>Password Reset</h4>
+                <p>Send a secure password reset link to your email.</p>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm" id="settings-reset-pw-btn">Send Reset Email</button>
+            </div>
+
+            <div class="pref-row">
+              <div class="pref-row-info">
+                <h4>Sign Out</h4>
+                <p>Log out from Dictator Notes on this device.</p>
+              </div>
+              <button type="button" class="btn btn-danger-outline btn-sm" id="settings-logout-btn">Logout</button>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="js/settings.js"></script>
+</body>
+</html>

@@ -1,0 +1,492 @@
+/* ============================================================================
+   Dictator Notes — Notes & Note Editor Styles
+   ============================================================================ */
+
+/* Filter Toolbar */
+.notes-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: var(--space-5);
+  background: var(--card-bg);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 0.85rem 1rem;
+  box-shadow: var(--shadow-xs);
+}
+
+.notes-toolbar-search {
+  position: relative;
+  flex: 1;
+  min-width: 210px;
+}
+
+.notes-toolbar-search svg {
+  position: absolute;
+  left: 0.85rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 17px;
+  height: 17px;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.notes-toolbar-search .form-control {
+  padding-left: 2.45rem;
+  height: 40px;
+}
+
+.notes-toolbar select.form-control {
+  width: auto;
+  min-width: 155px;
+  height: 40px;
+  padding: 0 0.75rem;
+}
+
+.view-toggle {
+  display: inline-flex;
+  background: var(--surface-muted);
+  padding: 3px;
+  border-radius: var(--radius-sm);
+}
+
+.view-toggle button {
+  border: none;
+  background: transparent;
+  padding: 0.36rem 0.55rem;
+  border-radius: 6px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background var(--transition), color var(--transition);
+}
+
+.view-toggle button.active {
+  background: var(--card-bg);
+  color: var(--primary);
+  box-shadow: var(--shadow-xs);
+}
+
+/* Notes Grid & List */
+.notes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--space-4);
+}
+
+.notes-grid.list-view {
+  grid-template-columns: 1fr;
+}
+
+.note-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+}
+
+.note-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--primary-light);
+}
+
+.note-card.is-pinned {
+  border-color: #C4B5FD;
+}
+
+.note-card-thumb {
+  width: 100%;
+  height: 148px;
+  object-fit: cover;
+  background: var(--surface-muted);
+  cursor: pointer;
+}
+
+.notes-grid.list-view .note-card {
+  flex-direction: row;
+  align-items: stretch;
+}
+
+.notes-grid.list-view .note-card-thumb {
+  width: 180px;
+  height: auto;
+  min-height: 120px;
+  flex-shrink: 0;
+}
+
+.note-card-body {
+  padding: 1.05rem 1.15rem 1rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.note-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.45rem;
+}
+
+.note-card-title {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--text-main);
+  cursor: pointer;
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.note-card-title:hover {
+  color: var(--primary);
+}
+
+.note-card-badges {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  flex-shrink: 0;
+}
+
+.pin-indicator {
+  color: var(--primary);
+  display: inline-flex;
+  align-items: center;
+}
+
+.fav-btn.is-fav {
+  color: #F59E0B;
+}
+
+.fav-btn.is-fav svg {
+  fill: #F59E0B;
+}
+
+.note-card-preview {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  cursor: pointer;
+  margin-bottom: 0.8rem;
+  flex: 1;
+}
+
+.note-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-bottom: 0.75rem;
+}
+
+.note-tag {
+  font-size: 0.74rem;
+  background: var(--surface-muted);
+  color: var(--text-secondary);
+  padding: 0.16rem 0.55rem;
+  border-radius: var(--radius-full);
+}
+
+.note-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--border-light);
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.note-card-meta-left {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.note-menu-wrap {
+  position: relative;
+}
+
+.note-menu-wrap .dropdown-menu {
+  top: auto;
+  bottom: calc(100% + 6px);
+  min-width: 170px;
+}
+
+.pagination-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: var(--space-6);
+}
+
+/* ============================================================================
+   Note Editor Page
+   ============================================================================ */
+.editor-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr);
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.editor-title-input {
+  font-size: 1.45rem;
+  font-weight: 700;
+  padding: 0.7rem 0.9rem;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--card-bg);
+  width: 100%;
+  margin-bottom: var(--space-4);
+}
+
+.editor-title-input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px var(--primary-glow);
+}
+
+.editor-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  padding: 0.5rem;
+  background: var(--surface-muted);
+  border: 1.5px solid var(--border);
+  border-bottom: none;
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+}
+
+.editor-tool-btn {
+  padding: 0.38rem 0.62rem;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-main);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  transition: background var(--transition), color var(--transition);
+}
+
+.editor-tool-btn:hover {
+  background: var(--card-bg);
+  color: var(--primary);
+}
+
+.editor-tool-btn.active {
+  background: var(--primary);
+  color: #FFFFFF;
+}
+
+.editor-toolbar-sep {
+  width: 1px;
+  height: 22px;
+  background: var(--border);
+  margin: 0 0.2rem;
+}
+
+.editor-textarea {
+  width: 100%;
+  min-height: 360px;
+  padding: 1rem;
+  border: 1.5px solid var(--border);
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
+  background: var(--card-bg);
+  font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+  font-size: 0.92rem;
+  line-height: 1.65;
+  resize: vertical;
+}
+
+.editor-textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px var(--primary-glow);
+}
+
+.editor-preview {
+  min-height: 360px;
+  padding: 1.15rem;
+  border: 1.5px solid var(--border);
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
+  background: var(--card-bg);
+  line-height: 1.65;
+  overflow-wrap: break-word;
+}
+
+.editor-preview h1 { font-size: 1.5rem; margin: 0.6rem 0; }
+.editor-preview h2 { font-size: 1.28rem; margin: 0.55rem 0; }
+.editor-preview h3 { font-size: 1.1rem; margin: 0.5rem 0; }
+.editor-preview p { margin: 0.45rem 0; }
+.editor-preview ul, .editor-preview ol { padding-left: 1.4rem; margin: 0.45rem 0; }
+.editor-preview li { margin: 0.25rem 0; }
+.editor-preview .md-check { list-style: none; margin-left: -1.1rem; display: flex; align-items: center; gap: 0.45rem; }
+.editor-preview .md-check input { accent-color: var(--primary); }
+
+/* Image Upload Dropzone & Gallery */
+.upload-dropzone {
+  border: 2px dashed #C4B5FD;
+  background: var(--primary-soft);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem 1rem;
+  text-align: center;
+  cursor: pointer;
+  transition: background var(--transition), border-color var(--transition);
+  margin-bottom: var(--space-4);
+}
+
+.upload-dropzone:hover,
+.upload-dropzone.is-dragover {
+  background: var(--primary-light);
+  border-color: var(--primary);
+}
+
+.upload-dropzone svg {
+  width: 30px;
+  height: 30px;
+  color: var(--primary);
+  margin: 0 auto 0.5rem;
+}
+
+.upload-dropzone strong {
+  display: block;
+  font-size: 0.92rem;
+  color: var(--text-main);
+}
+
+.upload-dropzone span {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.note-images-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 0.85rem;
+}
+
+.image-preview-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+}
+
+.image-preview-media {
+  position: relative;
+  height: 120px;
+  background: var(--surface-muted);
+}
+
+.image-preview-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  cursor: zoom-in;
+}
+
+.image-remove-btn {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(17, 24, 39, 0.72);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.image-remove-btn:hover {
+  background: var(--danger);
+}
+
+.image-caption-input {
+  width: 100%;
+  border: none;
+  border-top: 1px solid var(--border-light);
+  background: var(--card-bg);
+  padding: 0.45rem 0.55rem;
+  font-size: 0.78rem;
+}
+
+.image-caption-input:focus {
+  outline: none;
+  background: var(--primary-soft);
+}
+
+.editor-meta-toggle {
+  display: flex;
+  gap: 0.65rem;
+  margin-bottom: var(--space-4);
+}
+
+.toggle-chip {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.58rem 0.75rem;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border);
+  background: var(--card-bg);
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.toggle-chip.active {
+  border-color: var(--primary);
+  background: var(--primary-light);
+  color: var(--primary);
+}
+
+.toggle-chip.active.is-fav {
+  border-color: #F59E0B;
+  background: var(--warning-bg);
+  color: var(--warning-dark);
+}
+
+.lightbox-img {
+  width: 100%;
+  max-height: 75vh;
+  object-fit: contain;
+  border-radius: var(--radius-md);
+}

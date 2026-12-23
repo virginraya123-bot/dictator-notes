@@ -1,0 +1,17 @@
+# OS / Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Environment / local secrets (never commit service role keys or local env files)
+.env
+.env.*
+*.local
+
+# Optional local config override if used
+js/supabase-config.local.js
+
+# Logs
+*.log
+npm-debug.log*
